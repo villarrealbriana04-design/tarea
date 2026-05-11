@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teletón México — Juntos Somos Más</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── VARIABLES ─────────────────────────────────────── */
+    :root {
+      --rojo:    #C8102E;
+      --rojo-d:  #9B0D23;
+      --naranja: #F05A28;
+      --amarillo:#FFC72C;
+      --crema:   #FDF6EC;
+      --gris:    #1A1A1A;
+      --gris-m:  #555;
+      --blanco:  #FFFFFF;
+      --sombra:  0 8px 40px rgba(200,16,46,.15);
+    }
+
+```
+/* ─── RESET & BASE ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--gris);
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ─── NAVBAR ───────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 70px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,16,46,.12);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+.logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-badge {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--rojo);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 17px;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -1px;
+}
+.logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--rojo); }
+.logo-sub  { font-size: 11px; color: var(--gris-m); letter-spacing: .5px; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--gris-m);
+  transition: color .2s; letter-spacing: .3px;
+}
+.nav-links a:hover { color: var(--rojo); }
+.nav-cta {
+  background: var(--rojo); color: white;
+  padding: 9px 22px; border-radius: 50px;
+  font-size: 14px; font-weight: 600;
+  transition: background .2s, transform .15s;
+}
+.nav-cta:hover { background: var(--rojo-d); transform: translateY(-1px); }
+
+/* ─── HERO ─────────────────────────────────────────── */
+#inicio {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background: var(--rojo);
+  position: relative; overflow: hidden;
+  padding: 120px 5% 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 110% 50%, rgba(240,90,40,.55) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at -10% 80%, rgba(155,13,35,.6) 0%, transparent 55%);
+}
+/* decorative circles */
+.hero-bg::before, .hero-bg::after {
+  content: ''; position: absolute; border-radius: 50%;
+  opacity: .08; background: white;
+}
+.hero-bg::before { width: 600px; height: 600px; top: -200px; right: -150px; }
+.hero-bg::after  { width: 300px; height: 300px; bottom: -80px; left: 5%; }
+
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 680px;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.18);
+  color: var(--amarillo);
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  padding: 6px 16px; border-radius: 50px;
+  border: 1px solid rgba(255,199,44,.4);
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  color: white; line-height: 1.08;
+  margin-bottom: 24px;
+}
+.hero-title span { color: var(--amarillo); }
+.hero-desc {
+  font-size: 1.1rem; color: rgba(255,255,255,.82);
+  line-height: 1.75; max-width: 520px;
+  margin-bottom: 42px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--amarillo); color: var(--gris);
+  padding: 15px 34px; border-radius: 50px;
+  font-weight: 700; font-size: 15px;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 20px rgba(255,199,44,.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,199,44,.5); }
+.btn-secondary {
+  background: transparent; color: white;
+  border: 2px solid rgba(255,255,255,.5);
+  padding: 15px 34px; border-radius: 50px;
+  font-weight: 600; font-size: 15px;
+  transition: border-color .2s, background .2s;
+}
+.btn-secondary:hover { border-color: white; background: rgba(255,255,255,.1); }
+
+/* stats strip */
+.hero-stats {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(8px);
+  display: flex; justify-content: center; gap: 0;
+}
+.stat-item {
+  padding: 22px 48px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--amarillo); font-weight: 900; }
+.stat-lbl { font-size: 12px; color: rgba(255,255,255,.7); letter-spacing: .5px; margin-top: 2px; }
+
+/* ─── SECTION COMMONS ──────────────────────────────── */
+section { padding: 96px 5%; }
+.sec-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--rojo);
+  margin-bottom: 12px;
+}
+.sec-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.18; margin-bottom: 18px;
+}
+.sec-desc {
+  font-size: 1.05rem; color: var(--gris-m);
+  line-height: 1.8; max-width: 560px;
+}
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center;
+}
+
+/* ─── MISIÓN STRIP ──────────────────────────────────── */
+#mision {
+  background: white;
+  padding: 72px 5%;
+}
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.mission-card {
+  background: white;
+  padding: 44px 36px;
+  transition: background .25s;
+}
+.mission-card:hover { background: var(--crema); }
+.mission-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 20px;
+}
+.mission-card:nth-child(1) .mission-icon { background: rgba(200,16,46,.1); }
+.mission-card:nth-child(2) .mission-icon { background: rgba(240,90,40,.1); }
+.mission-card:nth-child(3) .mission-icon { background: rgba(255,199,44,.2); }
+.mission-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+.mission-card p { font-size: .95rem; color: var(--gris-m); line-height: 1.75; }
+
+/* ─── PROBLEMÁTICA ──────────────────────────────────── */
+#problematica { background: var(--crema); }
+.problem-visual {
+  background: var(--rojo);
+  border-radius: 24px;
+  padding: 48px;
+  color: white;
+}
+.problem-visual h3 { font-size: 1.5rem; margin-bottom: 28px; opacity: .8; font-weight: 400; }
+.problem-stat {
+  margin-bottom: 24px;
+}
+.problem-stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--amarillo); font-weight: 900; }
+.problem-stat-txt { font-size: .9rem; opacity: .8; margin-top: 4px; }
+.progress-bar-wrap { background: rgba(255,255,255,.2); border-radius: 50px; height: 6px; margin-top: 8px; }
+.progress-bar { height: 6px; background: var(--amarillo); border-radius: 50px; }
+
+/* ─── DONACIONES ────────────────────────────────────── */
+#donaciones { background: white; }
+.donation-cards {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 52px;
+}
+.d-card {
+  border: 2px solid #eee;
+  border-radius: 20px; padding: 36px;
+  text-align: center; cursor: pointer;
+  transition: all .25s; position: relative; overflow: hidden;
+}
+.d-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--rojo), var(--naranja));
+  opacity: 0; transition: opacity .25s;
+}
+.d-card:hover { border-color: var(--rojo); transform: translateY(-4px); box-shadow: var(--sombra); }
+.d-card:hover::before { opacity: 1; }
+.d-card:hover * { color: white !important; }
+.d-card.featured { border-color: var(--rojo); background: linear-gradient(135deg, var(--rojo), var(--naranja)); }
+.d-card.featured * { color: white !important; }
+.d-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--amarillo); color: var(--gris);
+  font-size: 10px; font-weight: 700; padding: 4px 10px;
+  border-radius: 50px; letter-spacing: .5px;
+}
+.d-card.featured .d-badge { background: rgba(255,255,255,.3); color: white; }
+.d-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem; font-weight: 900;
+  color: var(--rojo); margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.d-period { font-size: .85rem; color: var(--gris-m); margin-bottom: 20px; position: relative; z-index: 1; }
+.d-impact { font-size: .95rem; color: var(--gris); line-height: 1.6; margin-bottom: 28px; position: relative; z-index: 1; }
+.d-btn {
+  display: inline-block;
+  background: var(--rojo); color: white;
+  padding: 12px 28px; border-radius: 50px;
+  font-weight: 600; font-size: 14px;
+  transition: background .2s;
+  position: relative; z-index: 1;
+}
+.d-card.featured .d-btn { background: white; color: var(--rojo); }
+.d-card:not(.featured):hover .d-btn { background: white; color: var(--rojo); }
+
+/* custom amount */
+.custom-amount {
+  margin-top: 36px;
+  background: var(--crema);
+  border-radius: 20px;
+  padding: 36px 40px;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.custom-amount p { font-size: 1rem; color: var(--gris-m); flex: 1; min-width: 200px; }
+.custom-input-wrap { display: flex; gap: 12px; align-items: center; }
+.custom-input {
+  border: 2px solid #ddd; border-radius: 12px;
+  padding: 12px 20px; font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  width: 140px; outline: none;
+  transition: border-color .2s;
+}
+.custom-input:focus { border-color: var(--rojo); }
+.custom-btn {
+  background: var(--rojo); color: white;
+  padding: 13px 28px; border-radius: 12px;
+  font-weight: 600; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: .95rem;
+  transition: background .2s;
+}
+.custom-btn:hover { background: var(--rojo-d); }
+
+/* ─── VOLUNTARIADO ─────────────────────────────────── */
+#voluntariado { background: var(--crema); }
+.vol-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 24px; margin-top: 52px;
+}
+.vol-card {
+  background: white; border-radius: 20px;
+  padding: 36px; display: flex; gap: 24px;
+  align-items: flex-start;
+  transition: transform .25s, box-shadow .25s;
+}
+.vol-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+.vol-icon {
+  width: 56px; height: 56px; min-width: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--rojo), var(--naranja));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: white;
+}
+.vol-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.vol-card p { font-size: .9rem; color: var(--gris-m); line-height: 1.7; margin-bottom: 16px; }
+.vol-tag {
+  display: inline-block;
+  background: rgba(200,16,46,.1); color: var(--rojo);
+  font-size: 12px; font-weight: 600; padding: 4px 12px;
+  border-radius: 50px;
+}
+.vol-form {
+  margin-top: 52px;
+  background: linear-gradient(135deg, var(--rojo), var(--rojo-d));
+  border-radius: 24px; padding: 52px;
+  color: white;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+}
+.vol-form h3 { font-size: 1.8rem; margin-bottom: 12px; }
+.vol-form p { opacity: .8; line-height: 1.7; }
+.form-fields { display: flex; flex-direction: column; gap: 16px; }
+.form-input {
+  background: rgba(255,255,255,.15);
+  border: 1.5px solid rgba(255,255,255,.3);
+  border-radius: 12px; padding: 13px 18px;
+  color: white; font-size: .95rem;
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color .2s;
+}
+.form-input::placeholder { color: rgba(255,255,255,.55); }
+.form-input:focus { border-color: var(--amarillo); }
+.form-submit {
+  background: var(--amarillo); color: var(--gris);
+  border: none; border-radius: 12px;
+  padding: 14px; font-weight: 700; font-size: 1rem;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: transform .2s, box-shadow .2s;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,199,44,.4); }
+
+/* ─── TESTIMONIOS ──────────────────────────────────── */
+#testimonios { background: white; }
+.test-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-top: 52px;
+}
+.test-card {
+  background: var(--crema);
+  border-radius: 20px; padding: 36px;
+  position: relative; transition: transform .25s;
+}
+.test-card:hover { transform: translateY(-4px); }
+.test-card::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 80px; color: var(--rojo);
+  opacity: .15; position: absolute;
+  top: 12px; left: 24px; line-height: 1;
+}
+.test-quote {
+  font-size: .97rem; color: var(--gris-m);
+  line-height: 1.8; margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.test-author { display: flex; align-items: center; gap: 14px; }
+.test-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.test-name { font-weight: 600; font-size: .95rem; }
+.test-role { font-size: .82rem; color: var(--gris-m); margin-top: 2px; }
+.test-stars { color: var(--amarillo); font-size: 14px; margin-top: 4px; }
+.featured-test {
+  margin-top: 36px;
+  background: linear-gradient(135deg, var(--rojo), var(--naranja));
+  border-radius: 24px; padding: 52px;
+  color: white; text-align: center;
+}
+.featured-test blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.5; margin-bottom: 28px;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+}
+.featured-test cite { font-style: normal; font-size: .95rem; opacity: .8; }
+
+/* ─── CONTACTO ─────────────────────────────────────── */
+#contacto { background: var(--crema); }
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 64px; align-items: start;
+}
+.contact-info h2 { font-size: 2.5rem; margin-bottom: 18px; }
+.contact-info p { color: var(--gris-m); line-height: 1.8; margin-bottom: 36px; }
+.contact-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 24px;
+}
+.ci-icon {
+  width: 44px; height: 44px; min-width: 44px;
+  background: white; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+.ci-label { font-size: 12px; color: var(--gris-m); margin-bottom: 4px; letter-spacing: .5px; text-transform: uppercase; }
+.ci-val { font-weight: 600; font-size: .95rem; }
+.contact-form-box {
+  background: white;
+  border-radius: 24px; padding: 44px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.06);
+}
+.contact-form-box h3 { font-size: 1.5rem; margin-bottom: 28px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.cf-input {
+  width: 100%;
+  border: 1.5px solid #e8e8e8; border-radius: 12px;
+  padding: 13px 16px; font-size: .95rem;
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color .2s; color: var(--gris);
+}
+.cf-input:focus { border-color: var(--rojo); }
+.cf-textarea {
+  width: 100%; height: 120px; resize: vertical;
+  border: 1.5px solid #e8e8e8; border-radius: 12px;
+  padding: 13px 16px; font-size: .95rem;
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color .2s; color: var(--gris);
+}
+.cf-textarea:focus { border-color: var(--rojo); }
+.cf-submit {
+  margin-top: 20px; width: 100%;
+  background: var(--rojo); color: white;
+  border: none; border-radius: 12px;
+  padding: 15px; font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: background .2s, transform .15s;
+}
+.cf-submit:hover { background: var(--rojo-d); transform: translateY(-1px); }
+
+/* ─── FOOTER ───────────────────────────────────────── */
+footer {
+  background: var(--gris);
+  color: rgba(255,255,255,.7);
+  padding: 64px 5% 32px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 52px;
+}
+.footer-brand .logo-text { color: white; margin-bottom: 16px; display: block; font-size: 22px; }
+.footer-brand p { font-size: .9rem; line-height: 1.75; }
+.footer-social { display: flex; gap: 12px; margin-top: 24px; }
+.social-btn {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: background .2s;
+  cursor: pointer;
+}
+.social-btn:hover { background: var(--rojo); }
+footer h4 { color: white; font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+footer ul { list-style: none; }
+footer li { margin-bottom: 12px; }
+footer li a { font-size: .9rem; transition: color .2s; }
+footer li a:hover { color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 28px;
+  display: flex; justify-content: space-between;
+  align-items: center; font-size: .85rem;
+}
+.footer-bottom span { color: var(--amarillo); }
+
+/* ─── FLOATING DONATE ──────────────────────────────── */
+.float-donate {
+  position: fixed; bottom: 28px; right: 28px;
+  background: linear-gradient(135deg, var(--rojo), var(--naranja));
+  color: white; padding: 14px 24px;
+  border-radius: 50px; font-weight: 700; font-size: 14px;
+  box-shadow: 0 8px 28px rgba(200,16,46,.4);
+  z-index: 99; transition: transform .2s, box-shadow .2s;
+  display: flex; align-items: center; gap: 8px;
+}
+.float-donate:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(200,16,46,.5); }
+.float-pulse {
+  width: 10px; height: 10px; background: var(--amarillo);
+  border-radius: 50%; animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: .7; }
+}
+
+/* ─── ANIMATIONS ───────────────────────────────────── */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .two-col, .mission-grid, .donation-cards, .vol-grid,
+  .test-grid, .contact-wrap, .footer-top { grid-template-columns: 1fr; }
+  .vol-form, .cf-row { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; }
+  .stat-item { border: none; }
+  .nav-links { display: none; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav id="navbar">
+  <div class="logo">
+    <div class="logo-badge">T</div>
+    <div>
+      <div class="logo-text">Teletón México</div>
+      <div class="logo-sub">Por la inclusión y la esperanza</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#donaciones">Donar</a>
+    <a href="#voluntariado">Voluntariado</a>
+    <a href="#testimonios">Historias</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#donaciones" class="nav-cta">❤ Dona ahora</a>
+</nav>
+
+<!-- HERO -->
+
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">🎗 Fundación desde 1997</div>
+    <h1 class="hero-title">
+      Juntos somos<br/><span>más fuertes</span><br/>que cualquier<br/>límite.
+    </h1>
+    <p class="hero-desc">
+      Teletón México transforma la vida de niñas, niños y jóvenes con
+      discapacidad motriz a través de rehabilitación de clase mundial.
+      Tu apoyo hace posible cada paso.
+    </p>
+    <div class="hero-btns">
+      <a href="#donaciones" class="btn-primary">Dona hoy</a>
+      <a href="#voluntariado" class="btn-secondary">Ser voluntario</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">22</div>
+      <div class="stat-lbl">CRIT en México</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1.2M+</div>
+      <div class="stat-lbl">Pacientes atendidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">27</div>
+      <div class="stat-lbl">Años de historia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Gratuito para pacientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIÓN / VISIÓN / OBJETIVOS -->
+
+<section id="mision" style="background:white;">
+  <div style="text-align:center; max-width:600px; margin:0 auto 48px;">
+    <div class="sec-tag">Quiénes somos</div>
+    <h2 class="sec-title">Rehabilitar, incluir y <em>transformar</em></h2>
+    <p class="sec-desc" style="margin:0 auto;">Desde 1997, el Teletón ha sido el puente entre las familias mexicanas y la esperanza de una vida sin barreras.</p>
+  </div>
+  <div class="mission-grid">
+    <div class="mission-card fade-up">
+      <div class="mission-icon">🏥</div>
+      <h3>Misión</h3>
+      <p>Proveer servicios de rehabilitación integral de excelencia, de forma gratuita, a niñas, niños y jóvenes con discapacidad motriz y autismo en México.</p>
+    </div>
+    <div class="mission-card fade-up">
+      <div class="mission-icon">🌟</div>
+      <h3>Visión</h3>
+      <p>Ser la organización líder en rehabilitación pediátrica en Latinoamérica, impulsando la inclusión social y la igualdad de oportunidades para todos.</p>
+    </div>
+    <div class="mission-card fade-up">
+      <div class="mission-icon">🎯</div>
+      <h3>Objetivos</h3>
+      <p>Expandir la red de CRIT, elevar la calidad de la atención y promover una cultura de solidaridad que haga posible la rehabilitación de miles más.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMÁTICA -->
+
+<section id="problematica">
+  <div class="two-col">
+    <div class="fade-up">
+      <div class="sec-tag">La realidad en México</div>
+      <h2 class="sec-title">Una problemática que no podemos ignorar</h2>
+      <p class="sec-desc">
+        En México, más de 7 millones de personas viven con alguna discapacidad motriz. La mayoría no tiene acceso a rehabilitación adecuada por costos, distancia o falta de infraestructura.
+      </p>
+      <br/>
+      <p class="sec-desc">
+        El Teletón rompe esa barrera: con fondos 100% recaudados de la sociedad civil y el sector privado, los 22 Centros de Rehabilitación Infantil Teletón (CRIT) ofrecen atención <strong>completamente gratuita</strong>.
+      </p>
+    </div>
+    <div class="problem-visual fade-up">
+      <h3>En números concretos</h3>
+      <div class="problem-stat">
+        <div class="problem-stat-num">7.7M</div>
+        <div class="problem-stat-txt">personas con discapacidad en México</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:77%"></div></div>
+      </div>
+      <div class="problem-stat">
+        <div class="problem-stat-num">4 de 5</div>
+        <div class="problem-stat-txt">familias no pueden costear rehabilitación privada</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:80%"></div></div>
+      </div>
+      <div class="problem-stat">
+        <div class="problem-stat-num">65%</div>
+        <div class="problem-stat-txt">de zonas rurales sin acceso a servicios especializados</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:65%"></div></div>
+      </div>
+      <div class="problem-stat">
+        <div class="problem-stat-num">$0</div>
+        <div class="problem-stat-txt">costo para las familias en los CRIT Teletón</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONACIONES -->
+
+<section id="donaciones">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0;">
+    <div class="sec-tag">Haz la diferencia</div>
+    <h2 class="sec-title">Tu donación, su rehabilitación</h2>
+    <p class="sec-desc" style="margin:0 auto;">Cada peso que donas se destina directamente a terapias, equipo médico y la operación de los CRIT. Sin intermediarios. Sin excusas.</p>
+  </div>
+  <div class="donation-cards">
+    <div class="d-card fade-up">
+      <div class="d-amount">$100</div>
+      <div class="d-period">donación mensual</div>
+      <div class="d-impact">Cubre el costo de una sesión completa de fisioterapia para un niño.</div>
+      <a href="#" class="d-btn">Seleccionar</a>
+    </div>
+    <div class="d-card featured fade-up">
+      <div class="d-badge">MÁS POPULAR</div>
+      <div class="d-amount">$300</div>
+      <div class="d-period">donación mensual</div>
+      <div class="d-impact">Financia una semana de terapias integrales: física, ocupacional y de lenguaje.</div>
+      <a href="#" class="d-btn">Seleccionar</a>
+    </div>
+    <div class="d-card fade-up">
+      <div class="d-amount">$600</div>
+      <div class="d-period">donación mensual</div>
+      <div class="d-impact">Patrocina un mes completo de rehabilitación para un paciente del CRIT.</div>
+      <a href="#" class="d-btn">Seleccionar</a>
+    </div>
+  </div>
+  <div class="custom-amount fade-up">
+    <p>¿Quieres elegir tu propio monto? Cada donación, sin importar la cantidad, transforma una vida.</p>
+    <div class="custom-input-wrap">
+      <span style="font-weight:600; font-size:1.1rem;">$</span>
+      <input class="custom-input" type="number" placeholder="Otro monto" min="10" />
+      <button class="custom-btn">Donar ahora →</button>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTARIADO -->
+
+<section id="voluntariado">
+  <div class="two-col" style="margin-bottom:0">
+    <div class="fade-up">
+      <div class="sec-tag">Únete al cambio</div>
+      <h2 class="sec-title">Dona tu tiempo, multiplica el impacto</h2>
+      <p class="sec-desc">
+        El voluntariado Teletón es una comunidad de personas que creen que la solidaridad transforma. No se necesita experiencia médica, solo ganas de ayudar.
+      </p>
+    </div>
+    <div></div>
+  </div>
+  <div class="vol-grid">
+    <div class="vol-card fade-up">
+      <div class="vol-icon">🎓</div>
+      <div>
+        <h3>Apoyo educativo</h3>
+        <p>Acompañas a pacientes en su proceso escolar para que la rehabilitación no interrumpa su educación.</p>
+        <span class="vol-tag">2-4 hrs / semana</span>
+      </div>
+    </div>
+    <div class="vol-card fade-up">
+      <div class="vol-icon">🎨</div>
+      <div>
+        <h3>Arte y recreación</h3>
+        <p>Talleres de pintura, música y manualidades que estimulan el desarrollo cognitivo y emocional.</p>
+        <span class="vol-tag">Fines de semana</span>
+      </div>
+    </div>
+    <div class="vol-card fade-up">
+      <div class="vol-icon">📢</div>
+      <div>
+        <h3>Difusión y redes</h3>
+        <p>Crea contenido, comparte historias y amplifica el mensaje de Teletón en plataformas digitales.</p>
+        <span class="vol-tag">Desde casa</span>
+      </div>
+    </div>
+    <div class="vol-card fade-up">
+      <div class="vol-icon">🤝</div>
+      <div>
+        <h3>Apoyo a familias</h3>
+        <p>Orientas y acompañas a familias en sus primeras visitas al CRIT, guiando su proceso de integración.</p>
+        <span class="vol-tag">Presencial</span>
+      </div>
+    </div>
+  </div>
+  <div class="vol-form fade-up">
+    <div>
+      <h3>¿Listo para unirte?</h3>
+      <p>Completa el formulario y en menos de 48 horas un coordinador de voluntariado se pondrá en contacto contigo. Tu tiempo vale mucho.</p>
+    </div>
+    <div class="form-fields">
+      <input class="form-input" type="text" placeholder="Nombre completo" />
+      <input class="form-input" type="email" placeholder="Correo electrónico" />
+      <input class="form-input" type="tel" placeholder="Teléfono" />
+      <select class="form-input" style="color:rgba(255,255,255,.7)">
+        <option value="" disabled selected>Área de interés</option>
+        <option>Apoyo educativo</option>
+        <option>Arte y recreación</option>
+        <option>Difusión digital</option>
+        <option>Apoyo a familias</option>
+      </select>
+      <button class="form-submit">Quiero ser voluntario →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+
+<section id="testimonios">
+  <div style="text-align:center; max-width:600px; margin:0 auto 0;">
+    <div class="sec-tag">Historias reales</div>
+    <h2 class="sec-title">Ellos son la razón de todo</h2>
+    <p class="sec-desc" style="margin:0 auto;">Cada testimonio es una vida transformada gracias a quienes donaron, a quienes se hicieron voluntarios, a quienes creyeron.</p>
+  </div>
+  <div class="test-grid" style="margin-top:52px;">
+    <div class="test-card fade-up">
+      <p class="test-quote">
+        "Llegamos al CRIT cuando Sofía tenía 2 años. Hoy camina, corre y ríe. El Teletón no solo le devolvió la movilidad, le devolvió una vida plena."
+      </p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:var(--rojo);">M</div>
+        <div>
+          <div class="test-name">Marisol Guerrero</div>
+          <div class="test-role">Mamá de Sofía, 6 años</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card fade-up">
+      <p class="test-quote">
+        "Soy voluntario desde hace 4 años. Lo que recibo de cada niño supera con creces lo que yo puedo darles. Esta experiencia me cambió."
+      </p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:var(--naranja);">R</div>
+        <div>
+          <div class="test-name">Roberto Salinas</div>
+          <div class="test-role">Voluntario — apoyo educativo</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card fade-up">
+      <p class="test-quote">
+        "Mi empresa empezó a donar hace 3 años. Ver el impacto real en los niños y sus familias es la mejor inversión que hemos hecho."
+      </p>
+      <div class="test-author">
+        <div class="test-avatar" style="background:#2C7BE5;">A</div>
+        <div>
+          <div class="test-name">Ana González</div>
+          <div class="test-role">Donadora corporativa</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="featured-test fade-up">
+    <blockquote>
+      "Cuando entré al CRIT no podía creer que algo tan completo existiera y fuera gratis. Es como si México entero se hubiera unido para cuidar a mi hijo."
+    </blockquote>
+    <cite>— Leticia Moreno, mamá de Emiliano, paciente del CRIT Guadalajara</cite>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <div class="sec-tag">Estamos aquí</div>
+      <h2 class="sec-title">Contáctanos</h2>
+      <p>Si tienes preguntas sobre donaciones, voluntariado o quieres conocer el CRIT más cercano, estamos disponibles para orientarte.</p>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Sede central</div>
+          <div class="ci-val">Periférico Sur 4118, CDMX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Teléfono</div>
+          <div class="ci-val">800 TELETON (835 3866)</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Correo</div>
+          <div class="ci-val">contacto@teleton.org</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">Atención</div>
+          <div class="ci-val">Lunes a viernes, 8:00 — 18:00 hrs</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box fade-up">
+      <h3>Envíanos un mensaje</h3>
+      <div class="cf-row">
+        <input class="cf-input" type="text" placeholder="Nombre" />
+        <input class="cf-input" type="email" placeholder="Correo" />
+      </div>
+      <input class="cf-input" type="text" placeholder="Asunto" style="margin-bottom:16px;" />
+      <textarea class="cf-textarea" placeholder="¿En qué podemos ayudarte?"></textarea>
+      <button class="cf-submit">Enviar mensaje →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">Teletón México</span>
+      <p>Más de 27 años transformando vidas a través de la rehabilitación, la inclusión y la fuerza de la comunidad mexicana.</p>
+      <div class="footer-social">
+        <div class="social-btn">f</div>
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">▶️</div>
+        <div class="social-btn">📷</div>
+      </div>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#donaciones">Donar</a></li>
+        <li><a href="#voluntariado">Voluntariado</a></li>
+        <li><a href="#testimonios">Historias</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#">¿Qué es el Teletón?</a></li>
+        <li><a href="#">Los CRIT</a></li>
+        <li><a href="#">Transparencia</a></li>
+        <li><a href="#">Prensa</a></li>
+        <li><a href="#">Alianzas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Aviso de privacidad</a></li>
+        <li><a href="#">Deducción fiscal</a></li>
+        <li><a href="#">Donataria autorizada</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>©️ 2024 Fundación Teletón México A.C. · Donataria autorizada por el SAT</p>
+    <p>Hecho con <span>❤</span> por millones de mexicanos</p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+
+<a href="#donaciones" class="float-donate">
+  <div class="float-pulse"></div>
+  Dona ahora
+</a>
+
+<script>
+  // Navbar shadow on scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger siblings
+        const siblings = e.target.parentElement.querySelectorAll('.fade-up');
+        siblings.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 100);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--rojo)' : '';
+    });
+  });
+
+  // Donation card selection
+  document.querySelectorAll('.d-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.d-card').forEach(c => c.classList.remove('featured'));
+      card.classList.add('featured');
+    });
+  });
+
+  // Form submit feedback
+  document.querySelectorAll('.form-submit, .cf-submit, .custom-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const original = btn.textContent;
+      btn.textContent = '✓ ¡Gracias!';
+      btn.style.background = '#22a06b';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+      }, 2500);
+    });
+  });
+
+  // Counter animation for stats
+  function animateCounter(el, target, suffix='') {
+    let start = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { el.textContent = target + suffix; clearInterval(timer); return; }
+      el.textContent = Math.floor(start) + suffix;
+    }, 25);
+  }
+  // Trigger once visible
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        statsObs.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) statsObs.observe(statsEl);
+</script>
+
+</body>
+</html>
